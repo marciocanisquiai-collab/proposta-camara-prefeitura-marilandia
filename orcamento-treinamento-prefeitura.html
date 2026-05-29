@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial — Treinamento IA para Marketing Público</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1923;
+    --paper: #f4f0e6;
+    --gold: #c9a84c;
+    --gold-light: #e8d49a;
+    --accent: #1a3a5c;
+    --green: #1a5c3a;
+    --muted: #6b7280;
+    --line: #d4c9b0;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    padding: 56px 80px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 340px; height: 340px;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 220px; height: 220px;
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 50%;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 44px;
+  }
+
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .brand span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+
+  .doc-meta {
+    text-align: right;
+    color: rgba(255,255,255,0.35);
+    font-size: 11.5px;
+    line-height: 1.9;
+    letter-spacing: 0.4px;
+  }
+  .doc-meta strong { color: var(--gold-light); }
+
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    max-width: 620px;
+  }
+  .header-title em { color: var(--gold); font-style: normal; }
+
+  .header-sub {
+    margin-top: 16px;
+    color: rgba(255,255,255,0.45);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 70px 40px;
+  }
+
+  /* ── CONTEXT BOX ── */
+  .context-box {
+    background: var(--accent);
+    border-left: 4px solid var(--gold);
+    border-radius: 3px;
+    padding: 28px 32px;
+    margin-bottom: 64px;
+    color: #fff;
+  }
+  .context-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+  .context-box p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.78);
+  }
+  .context-box strong { color: #fff; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .section-label::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--gold);
+  }
+  .section-label span {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 30px;
+  }
+
+  /* ── USE CASES ── */
+  .usecases {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+
+  .usecase-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 22px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .usecase-icon {
+    font-size: 26px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .usecase-text h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+
+  .usecase-text p {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .usecase-time {
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SESSION CARDS ── */
+  .sessions {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 64px;
+  }
+
+  .session-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 76px 1fr;
+  }
+
+  .session-number {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 10px;
+    gap: 3px;
+  }
+  .session-number .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .session-number .lbl {
+    font-size: 8.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .session-body { padding: 22px 26px; }
+
+  .session-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 5px;
+  }
+
+  .session-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 9px;
+  }
+
+  .session-body p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 13px;
+  }
+
+  .session-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .topic-chip {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-size: 10.5px;
+    color: var(--ink);
+    padding: 3px 9px;
+    font-weight: 500;
+  }
+
+  .session-meta {
+    display: flex;
+    gap: 20px;
+    margin-top: 13px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+  }
+  .meta-item {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .meta-item strong { color: var(--ink); font-weight: 600; }
+
+  /* ── SAVINGS ── */
+  .savings-block {
+    background: var(--ink);
+    border-radius: 4px;
+    padding: 40px 44px;
+    margin-bottom: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .savings-block::before {
+    content: 'ROI';
+    position: absolute;
+    right: 24px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 110px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .savings-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 28px;
+  }
+  .savings-block h2 span { color: var(--gold); }
+
+  .savings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  .saving-item {
+    border-left: 1px solid rgba(201,168,76,0.3);
+    padding-left: 18px;
+  }
+  .saving-item .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .saving-item .desc {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 6px;
+    line-height: 1.55;
+  }
+
+  /* ── PRICING — preço único ── */
+  .pricing-section { margin-bottom: 64px; }
+
+  .price-single {
+    background: var(--ink);
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+    padding: 44px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-single::before {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 50%;
+  }
+
+  .price-badge {
+    position: absolute;
+    top: -13px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 4px 20px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .price-left .label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 14px;
+  }
+
+  .price-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .price-value sup {
+    font-size: 24px;
+    vertical-align: top;
+    margin-top: 12px;
+    display: inline-block;
+  }
+
+  .price-desc-main {
+    margin-top: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+  }
+
+  .price-economy {
+    margin-top: 16px;
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 3px;
+    padding: 7px 14px;
+    font-size: 12px;
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .price-right .includes-title {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+
+  .include-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 11px;
+    line-height: 1.4;
+  }
+  .include-item::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── TOOLS ── */
+  .tools-section { margin-bottom: 64px; }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .tool-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+  }
+  .tool-icon { font-size: 26px; margin-bottom: 9px; }
+  .tool-name { font-weight: 600; font-size: 13.5px; color: var(--ink); margin-bottom: 5px; }
+  .tool-use { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+  .tool-cost {
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+
+  /* ── CERTIFICATIONS ── */
+  .cert-section { margin-bottom: 48px; }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .cert-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cert-logo {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .cert-info { }
+  .cert-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .cert-desc {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* ── VALIDITY ── */
+  .validity {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding-bottom: 10px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 42px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+  }
+  .footer-brand span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.28);
+    letter-spacing: 2.5px;
+    margin-top: 5px;
+  }
+  .footer-contact {
+    text-align: right;
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 2;
+  }
+  .footer-contact strong { color: var(--gold-light); }
+
+  @media (max-width: 720px) {
+    header { padding: 36px 22px 32px; }
+    .header-title { font-size: 32px; }
+    main { padding: 40px 18px; }
+    .usecases, .tools-grid { grid-template-columns: 1fr; }
+    .savings-grid { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .saving-item .value { font-size: 22px; }
+    .price-single { grid-template-columns: 1fr; gap: 28px; padding: 36px 24px; }
+    .session-card { grid-template-columns: 58px 1fr; }
+    footer { flex-direction: column; gap: 18px; text-align: center; padding: 32px 22px; }
+    .footer-contact { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="brand">
+      Márcio J. Canisqui
+      <span>Consultor de Inteligência Artificial</span>
+    </div>
+    <div class="doc-meta">
+      <strong>PROPOSTA COMERCIAL</strong><br>
+      Ref: VL-2026-002<br>
+      Emitida em: maio / 2026<br>
+      Válida por 15 dias
+    </div>
+  </div>
+  <h1 class="header-title">
+    Treinamento em <em>IA</em><br>para Marketing Público
+  </h1>
+  <p class="header-sub">Datas comemorativas · Vídeos de eventos · Conteúdo para redes sociais · Presencial · Até 4 participantes</p>
+</header>
+
+<main>
+
+  <!-- CONTEXT -->
+  <div class="context-box">
+    <h3>Contexto da Proposta</h3>
+    <p>
+      Esta proposta foi desenvolvida para capacitar a equipe de comunicação da Câmara Municipal a produzir de forma autônoma — e com qualidade profissional — todo o conteúdo visual que já produzem hoje: <strong>artes de datas comemorativas, registros de eventos, posts para redes sociais e vídeos institucionais</strong>. Tudo isso usando inteligência artificial, com ferramentas mais simples e de custo muito menor do que o pacote Adobe atual.
+    </p>
+  </div>
+
+  <!-- USE CASES -->
+  <div class="section-label"><span>Na Prática</span></div>
+  <h2 class="section-title">O que você vai conseguir fazer</h2>
+
+  <div class="usecases">
+    <div class="usecase-card">
+      <div class="usecase-icon">🗓️</div>
+      <div class="usecase-text">
+        <h4>Artes de Datas Comemorativas</h4>
+        <p>Dia do Professor, Dia da Enfermagem, Dia das Mães — artes completas com foto, texto e identidade visual da Câmara geradas em minutos.</p>
+        <div class="usecase-time">⚡ De 2 horas → 15 minutos por arte</div>
+      </div>
+    </div>
+    <div class="usecase-card">
+      <div class="usecase-icon">🎬</div>
+      <div class="usecase-text">
+        <h4>Vídeos de Eventos</h4>
+        <p>Fotos e vídeos captados no celular transformados em vídeos institucionais editados, com legenda automática, trilha sonora e logo da Câmara.</p>
+        <div class="usecase-time">⚡ Sem precisar de editor profissional</div>
+      </div>
+    </div>
+    <div class="usecase-card">
+      <div class="usecase-icon">📸</div>
+      <div class="usecase-text">
+        <h4>Edição de Fotos Reais</h4>
+        <p>Remove fundos, ajusta iluminação, melhora qualidade e integra as fotos de servidores e eventos nas peças visuais com profissionalismo.</p>
+        <div class="usecase-time">⚡ IA faz em segundos o que levava horas</div>
+      </div>
+    </div>
+    <div class="usecase-card">
+      <div class="usecase-icon">✍️</div>
+      <div class="usecase-text">
+        <h4>Textos e Legendas Institucionais</h4>
+        <p>Textos de homenagem, comunicados oficiais e legendas para redes sociais com o tom certo para comunicação pública — gerados pela IA em segundos.</p>
+        <div class="usecase-time">⚡ 1 semana de conteúdo em 30 minutos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SESSIONS -->
+  <div class="section-label"><span>Programa</span></div>
+  <h2 class="section-title">3 Sessões Presenciais · 9 horas no total</h2>
+
+  <div class="sessions">
+
+    <div class="session-card">
+      <div class="session-number">
+        <div class="num">01</div>
+        <div class="lbl">Sessão</div>
+      </div>
+      <div class="session-body">
+        <div class="session-tag">Imagem & Identidade Visual</div>
+        <h3>Do Zero à Primeira Arte Profissional</h3>
+        <p>A partir do zero, o participante aprende a criar artes de datas comemorativas com a identidade visual da Câmara — usando IA para gerar imagens, editar fotos reais e montar peças completas no Canva.</p>
+        <div class="session-topics">
+          <span class="topic-chip">O que é IA generativa</span>
+          <span class="topic-chip">Higgsfield — edição de fotos</span>
+          <span class="topic-chip">Canva com IA</span>
+          <span class="topic-chip">Datas comemorativas</span>
+          <span class="topic-chip">Identidade visual da Câmara</span>
+        </div>
+        <div class="session-meta">
+          <div class="meta-item"><strong>⏱ Duração:</strong> 3 horas</div>
+          <div class="meta-item"><strong>📋 Entrega:</strong> 3 peças prontas para publicar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-number">
+        <div class="num">02</div>
+        <div class="lbl">Sessão</div>
+      </div>
+      <div class="session-body">
+        <div class="session-tag">Conteúdo & Comunicação Pública</div>
+        <h3>Textos que Comunicam de Verdade</h3>
+        <p>Usando o Claude como assistente, o participante aprende a criar textos institucionais, legendas, comunicados e um calendário de conteúdo completo — com o tom adequado para a comunicação pública.</p>
+        <div class="session-topics">
+          <span class="topic-chip">Claude para textos oficiais</span>
+          <span class="topic-chip">Homenagens e datas especiais</span>
+          <span class="topic-chip">Legendas para Instagram e Facebook</span>
+          <span class="topic-chip">Calendário de conteúdo mensal</span>
+        </div>
+        <div class="session-meta">
+          <div class="meta-item"><strong>⏱ Duração:</strong> 3 horas</div>
+          <div class="meta-item"><strong>📋 Entrega:</strong> 1 mês de conteúdo planejado</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-number">
+        <div class="num">03</div>
+        <div class="lbl">Sessão</div>
+      </div>
+      <div class="session-body">
+        <div class="session-tag">Vídeo de Evento com IA</div>
+        <h3>Vídeo Institucional sem Complicação</h3>
+        <p>O participante aprende a transformar fotos e vídeos captados no celular em vídeos institucionais editados e prontos para publicar — usando CapCut para edição e Higgsfield para geração de imagens e vídeos com IA.</p>
+        <div class="session-topics">
+          <span class="topic-chip">CapCut Web — edição de eventos</span>
+          <span class="topic-chip">Legenda automática</span>
+          <span class="topic-chip">Higgsfield — geração de vídeo</span>
+          <span class="topic-chip">Trilha sonora institucional</span>
+          <span class="topic-chip">Publicação nas redes</span>
+        </div>
+        <div class="session-meta">
+          <div class="meta-item"><strong>⏱ Duração:</strong> 3 horas</div>
+          <div class="meta-item"><strong>📋 Entrega:</strong> 1 vídeo de evento finalizado</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SAVINGS -->
+  <div class="savings-block">
+    <h2>O argumento financeiro. <span>Difícil ignorar.</span></h2>
+    <div class="savings-grid">
+      <div class="saving-item">
+        <div class="value">R$ 6.000</div>
+        <div class="desc">Custo anual atual<br>com pacote Adobe</div>
+      </div>
+      <div class="saving-item">
+        <div class="value">~R$ 3.600</div>
+        <div class="desc">Custo anual estimado<br>com a nova stack de IA</div>
+      </div>
+      <div class="saving-item">
+        <div class="value">~R$ 2.400</div>
+        <div class="desc">Economia anual<br>potencial para a Câmara</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing-section">
+    <div class="section-label"><span>Investimento</span></div>
+    <h2 class="section-title">Pacote Completo — 3 Sessões · Até 4 Participantes</h2>
+
+    <div class="price-single">
+      <div class="price-badge">✦ Pacote Fechado · Presencial</div>
+
+      <div class="price-left">
+        <div class="label">Investimento total</div>
+        <div class="price-value"><sup>R$</sup>1.800</div>
+        <div class="price-desc-main">3 sessões presenciais de 3 horas cada · 9 horas de treinamento prático · Até 4 participantes incluídos no valor.</div>
+        <div class="price-economy">A economia anual com as ferramentas já cobre o treinamento no primeiro ano.</div>
+      </div>
+
+      <div class="price-right">
+        <div class="includes-title">O que está incluído</div>
+        <div class="include-item">3 sessões presenciais (9h no total) · até 4 pessoas</div>
+        <div class="include-item">Material de apoio digital completo</div>
+        <div class="include-item">Pack de prompts prontos para a Câmara</div>
+        <div class="include-item">Fluxo prático para datas comemorativas</div>
+        <div class="include-item">Fluxo prático para vídeos de eventos</div>
+        <div class="include-item">Suporte via WhatsApp por 30 dias</div>
+        <div class="include-item">Certificado de conclusão</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="tools-section">
+    <div class="section-label"><span>Ferramentas</span></div>
+    <h2 class="section-title">Stack utilizada no treinamento</h2>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-icon">🤖</div>
+        <div class="tool-name">Claude (Anthropic)</div>
+        <div class="tool-use">Textos institucionais, legendas, roteiros e planejamento de conteúdo</div>
+        <div class="tool-cost">Pro · US$ 20/mês</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🎨</div>
+        <div class="tool-name">Canva</div>
+        <div class="tool-use">Criação de artes, posts, banners e peças com identidade visual da Câmara</div>
+        <div class="tool-cost">Gratuito / Pro</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🎬</div>
+        <div class="tool-name">Higgsfield.ai</div>
+        <div class="tool-use">Centro criativo: edição de fotos reais, geração de imagens e vídeos com IA</div>
+        <div class="tool-cost">Básico US$ 5 · Mais US$ 39/mês</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">✂️</div>
+        <div class="tool-name">CapCut Web</div>
+        <div class="tool-use">Edição de vídeos de eventos, legendas automáticas e trilha sonora</div>
+        <div class="tool-cost">Gratuito</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">📱</div>
+        <div class="tool-name">Meta Business Suite</div>
+        <div class="tool-use">Agendamento e publicação nas redes sociais da Câmara</div>
+        <div class="tool-cost">Gratuito</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">💬</div>
+        <div class="tool-name">WhatsApp Business</div>
+        <div class="tool-use">Comunicação institucional e divulgação de conteúdo para a comunidade</div>
+        <div class="tool-cost">Gratuito</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="cert-section">
+    <div class="section-label"><span>Qualificações</span></div>
+    <h2 class="section-title">Formação & Certificações</h2>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-logo">🎓</div>
+        <div class="cert-info">
+          <div class="cert-name">Google · Coursera</div>
+          <div class="cert-desc">Certificação em IA e Machine Learning aplicada</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">💻</div>
+        <div class="cert-info">
+          <div class="cert-name">Alura</div>
+          <div class="cert-desc">Formação em IA, automação e tecnologia aplicada</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo">🌐</div>
+        <div class="cert-info">
+          <div class="cert-name">WEBeliever</div>
+          <div class="cert-desc">Especialização em marketing digital e IA generativa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="validity">
+    Esta proposta tem validade de <strong>15 dias</strong> a partir da data de emissão. &nbsp;·&nbsp; Condições de pagamento a combinar.
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    Márcio J. Canisqui
+    <span>Consultor de Inteligência Artificial</span>
+  </div>
+  <div class="footer-contact">
+    <strong>Qualificações</strong><br>
+    Google · Coursera · Alura · WEBeliever<br>
+    Colatina · ES · Brasil
+  </div>
+</footer>
+
+</body>
+</html>
